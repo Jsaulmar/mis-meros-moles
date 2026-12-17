@@ -68,6 +68,19 @@
         box-shadow:0 6px 20px rgba(245,168,0,.35);
       }
       .sale-banner .dot{ width:9px; height:9px; border-radius:50%; background:#c21365; flex:none; }
+      .event-card{ background:linear-gradient(135deg,#2a1450,#160d09 70%); border:2px solid #ffc21c; border-radius:20px; padding:22px; margin:18px 0 6px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+      .event-card h2{ margin:0 0 10px; }
+      .event-card p{ margin:8px auto; max-width:640px; color:#f3d9c4; }
+      .event-card .ev-meta{ font-weight:700; color:#ffc21c; }
+      .sponsors{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:14px 0 8px; }
+      .sp-card{ flex:1 1 220px; max-width:320px; text-decoration:none; border-radius:18px; padding:20px 16px; text-align:center; color:#fff; border:2px solid; transition:transform .12s ease; }
+      .sp-card:active{ transform:scale(.97); }
+      .sp-card .sp-name{ font-size:1.45rem; font-weight:900; margin-bottom:6px; }
+      .sp-card .sp-desc{ color:#e8e2d8; font-size:.95rem; margin-bottom:10px; }
+      .sp-card .sp-url{ font-weight:800; font-size:.95rem; }
+      .sp-seen{ background:linear-gradient(160deg,#12325e,#081426); border-color:#5ac8ff; } .sp-seen .sp-url{ color:#5ac8ff; }
+      .sp-nexus{ background:linear-gradient(160deg,#0a3a2c,#061a14); border-color:#6effb4; } .sp-nexus .sp-url{ color:#6effb4; }
+      .sp-cofi{ background:linear-gradient(160deg,#4a2a16,#241207); border-color:#ffb45e; } .sp-cofi .sp-url{ color:#ffb45e; }
       .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; padding:0 16px; }
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:9px;
@@ -288,7 +301,7 @@
       <p class="tagline" data-i18n="tagline">Tamales <span class="hl-pink">recién hechos</span> y <span class="hl-green">salsa macha</span>, con el sazón de <span class="hl-cyan">Yoyis</span></p>
       <p class="sub" data-i18n="heroSub">Esta vez: tamales verdes, rojos, de rajas con queso, de frijol con queso, de pollo y oaxaqueños en hoja de plátano, más la salsa de ajonjolí macha de Gloria. Arma tu carrito y paga con Square.</p>
       <div>
-        <span class="sale-banner"><span class="dot"></span> <span data-i18n="saleBanner">¡Hay tamales a partir del jueves 17 de diciembre! · Sábado 26: Holiday Market en Georgetown (McMillan Event Center, 10 a.m.–8 p.m.)</span></span>
+        <span class="sale-banner"><span class="dot"></span> <span data-i18n="saleBanner">¡Hay tamales desde el jueves 17! · Sábado 19: Stargaze Card Show en Austin (12–6 p.m.) · Sábado 26: Georgetown (10 a.m.–8 p.m.)</span></span>
       </div>
       <div class="hero-ctas">
         <a class="btn btn-menu" href="#menu" data-i18n="ctaMenu">🌶️ Ver el menú y pedir</a>
@@ -304,6 +317,14 @@
         <strong data-i18n="paidTitle">¡Pago recibido! 🎉</strong>
         <span data-i18n="paidText">Tu pedido ya le llegó a Yoyis y lo está preparando. Solo pasa a recogerlo en Hutto, TX — si necesita algo más, te contacta a tu teléfono.</span>
       </div>
+      <!-- Evento -->
+      <section id="evento" aria-label="Evento Stargaze Card Show">
+        <div class="event-card">
+          <h2 data-i18n="evH2">🎴 ¡Nos vemos en el <span class="a">Stargaze Card Show</span>!</h2>
+          <p data-i18n="evP">Este sábado 19 de diciembre participamos en el Stargaze Card Show, invitados por Cofi Coffee Co. Ven por tus tamales, champurrado y salsa macha, y de paso un café de especialidad. ¡Búscanos y acompáñanos!</p>
+          <p class="ev-meta" data-i18n="evMeta">📍 VFW Post 8787 · 500 VFW Road, Austin, TX · 🕛 12:00–6:00 p.m. · Entrada gratis · Pokémon, Magic, One Piece y más</p>
+        </div>
+      </section>
       <!-- Galería -->
       <section id="galeria" aria-label="Fotos de los tamales, la salsa y los moles" data-i18n-aria="ariaGallery">
         <div class="sec-head">
@@ -540,6 +561,27 @@
             <button class="btn btn-fiesta" id="fiestaCopyBtn" type="button" data-i18n="fiestaBtn">Enviar mi solicitud</button>
           </div>
           <p class="order-hint" data-i18n="fiestaHint">Al enviarla, Yoyis la recibe al instante y te contacta a tu teléfono para darte tu cotización.</p>
+        </div>
+      </section>
+      <!-- Sponsors -->
+      <section id="sponsors" aria-label="Sponsors">
+        <div class="sec-head"><h2 data-i18n="spH2">🤝 Nuestros <span class="a">sponsors</span></h2></div>
+        <div class="sponsors">
+          <a class="sp-card sp-seen" href="https://seenbyai.tech/" target="_blank" rel="noopener">
+            <div class="sp-name">👁️ SeenByAI</div>
+            <div class="sp-desc" data-i18n="spSeen">¿La IA ve y recomienda tu negocio?</div>
+            <div class="sp-url">seenbyai.tech</div>
+          </a>
+          <a class="sp-card sp-nexus" href="https://gonexuslab.online/" target="_blank" rel="noopener">
+            <div class="sp-name">🛡️ Nexus Lab</div>
+            <div class="sp-desc" data-i18n="spNexus">Seguridad para contratos y APIs financieras</div>
+            <div class="sp-url">gonexuslab.online</div>
+          </a>
+          <a class="sp-card sp-cofi" href="https://linktr.ee/coficoffeeco" target="_blank" rel="noopener">
+            <div class="sp-name">☕ Cofi Coffee Co.</div>
+            <div class="sp-desc" data-i18n="spCofi">Barra móvil de café · Austin, TX</div>
+            <div class="sp-url">@coficoffeeco</div>
+          </a>
         </div>
       </section>
     </main>
@@ -909,7 +951,14 @@
           logoAlt: "Logo de Mis Meros Moles by Yoyis",
           tagline: 'Tamales <span class="hl-pink">recién hechos</span> y <span class="hl-green">salsa macha</span>, con el sazón de <span class="hl-cyan">Yoyis</span>',
           heroSub: "Esta vez: tamales verdes, rojos, de rajas con queso, de frijol con queso, de pollo y oaxaqueños en hoja de plátano, más la salsa de ajonjolí macha de Gloria. Arma tu carrito y paga con Square.",
-          saleBanner: "¡Hay tamales a partir del jueves 17 de diciembre! · Sábado 26: Holiday Market en Georgetown (McMillan Event Center, 10 a.m.–8 p.m.)",
+          saleBanner: "¡Hay tamales desde el jueves 17! · Sábado 19: Stargaze Card Show en Austin (12–6 p.m.) · Sábado 26: Georgetown (10 a.m.–8 p.m.)",
+          evH2: '🎴 ¡Nos vemos en el <span class="a">Stargaze Card Show</span>!',
+          evP: "Este sábado 19 de diciembre participamos en el Stargaze Card Show, invitados por Cofi Coffee Co. Ven por tus tamales, champurrado y salsa macha, y de paso un café de especialidad. ¡Búscanos y acompáñanos!",
+          evMeta: "📍 VFW Post 8787 · 500 VFW Road, Austin, TX · 🕛 12:00–6:00 p.m. · Entrada gratis · Pokémon, Magic, One Piece y más",
+          spH2: '🤝 Nuestros <span class="a">sponsors</span>',
+          spSeen: "¿La IA ve y recomienda tu negocio?",
+          spNexus: "Seguridad para contratos y APIs financieras",
+          spCofi: "Barra móvil de café · Austin, TX",
           ctaMenu: "🌶️ Ver el menú y pedir",
           ctaPay: "Pagar con Square",
           chip1: "Hecho en casa",
@@ -1066,7 +1115,14 @@
           logoAlt: "Mis Meros Moles by Yoyis logo",
           tagline: 'Tamales <span class="hl-pink">fresh out of the steamer</span> and <span class="hl-green">salsa macha</span>, with the homemade touch of <span class="hl-cyan">Yoyis</span>',
           heroSub: "This time: green, red, rajas con queso (poblano & cheese), bean-and-cheese, chicken and Oaxacan banana-leaf tamales, plus Gloria's sesame salsa macha. Build your cart and pay with Square.",
-          saleBanner: "Tamales starting Thursday, December 17! · Saturday the 26th: Holiday Market in Georgetown (McMillan Event Center, 10 AM–8 PM)",
+          saleBanner: "Tamales starting Thursday the 17th! · Saturday the 19th: Stargaze Card Show in Austin (12–6 PM) · Saturday the 26th: Georgetown (10 AM–8 PM)",
+          evH2: '🎴 See you at the <span class="a">Stargaze Card Show</span>!',
+          evP: "This Saturday, December 19, we will be at the Stargaze Card Show, invited by Cofi Coffee Co. Come get your tamales, champurrado and salsa macha, plus a specialty coffee. Find us and join us!",
+          evMeta: "📍 VFW Post 8787 · 500 VFW Road, Austin, TX · 🕛 12:00–6:00 PM · Free entry · Pokémon, Magic, One Piece and more",
+          spH2: '🤝 Our <span class="a">sponsors</span>',
+          spSeen: "Does AI see and recommend your business?",
+          spNexus: "Security for smart contracts & financial APIs",
+          spCofi: "Mobile coffee bar · Austin, TX",
           ctaMenu: "🌶️ See the menu and order",
           ctaPay: "Pay with Square",
           chip1: "Homemade",

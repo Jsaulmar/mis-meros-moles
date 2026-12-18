@@ -265,38 +265,6 @@
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; } .btn, .toast{ transition:none; }
       }
-        /* ---------- Sponsors: tu lugar aquí ---------- */
-      document.getElementById("spAdHereBtn").addEventListener("click", function () {
-        var f = document.getElementById("sponsorForm");
-        f.hidden = !f.hidden;
-        this.setAttribute("aria-expanded", String(!f.hidden));
-        if (!f.hidden) { f.scrollIntoView({ behavior: "smooth", block: "center" }); document.getElementById("spName").focus(); }
-      });
-      document.getElementById("spSendBtn").addEventListener("click", function () {
-        var btn = this;
-        var name = document.getElementById("spName").value.trim();
-        var business = document.getElementById("spBusiness").value.trim();
-        var phone = document.getElementById("spPhone").value.trim();
-        var msg = document.getElementById("spMsg").value.trim();
-        if (!name || phone.replace(/\D/g, "").length < 10) { toast(t("spReq")); return; }
-        btn.disabled = true;
-        var original = btn.textContent;
-        btn.textContent = t("sending");
-        fetch(CONFIG.backend + "/api/sponsor", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name, business: business, phone: phone, details: msg })
-        }).then(function (res) {
-          if (!res.ok) throw new Error("bad");
-          toast(t("spOk"));
-          ["spName", "spBusiness", "spPhone", "spMsg"].forEach(function (id) { document.getElementById(id).value = ""; });
-          /* form stays visible */
-        }).catch(function () { toast(t("fiestaErr")); }).finally(function () {
-          btn.disabled = false;
-          btn.textContent = original;
-        });
-      });
-
       /* ---------- Idioma / Language ---------- */
     .lang-bar{ display:flex; gap:8px; justify-content:center; padding:14px 0 0; }
     .lang-btn{ min-height:2.3rem; padding:6px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,.45); background:transparent; color:#fff5ea; font-family:inherit; font-weight:600; font-size:.95rem; cursor:pointer; }
@@ -979,6 +947,38 @@
         }).catch(function () {
           toast(t("fiestaErr"));
         }).finally(function () {
+          btn.disabled = false;
+          btn.textContent = original;
+        });
+      });
+
+      /* ---------- Sponsors: tu lugar aquí ---------- */
+      document.getElementById("spAdHereBtn").addEventListener("click", function () {
+        var f = document.getElementById("sponsorForm");
+        f.hidden = !f.hidden;
+        this.setAttribute("aria-expanded", String(!f.hidden));
+        if (!f.hidden) { f.scrollIntoView({ behavior: "smooth", block: "center" }); document.getElementById("spName").focus(); }
+      });
+      document.getElementById("spSendBtn").addEventListener("click", function () {
+        var btn = this;
+        var name = document.getElementById("spName").value.trim();
+        var business = document.getElementById("spBusiness").value.trim();
+        var phone = document.getElementById("spPhone").value.trim();
+        var msg = document.getElementById("spMsg").value.trim();
+        if (!name || phone.replace(/\D/g, "").length < 10) { toast(t("spReq")); return; }
+        btn.disabled = true;
+        var original = btn.textContent;
+        btn.textContent = t("sending");
+        fetch(CONFIG.backend + "/api/sponsor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name, business: business, phone: phone, details: msg })
+        }).then(function (res) {
+          if (!res.ok) throw new Error("bad");
+          toast(t("spOk"));
+          ["spName", "spBusiness", "spPhone", "spMsg"].forEach(function (id) { document.getElementById(id).value = ""; });
+          /* form stays visible */
+        }).catch(function () { toast(t("fiestaErr")); }).finally(function () {
           btn.disabled = false;
           btn.textContent = original;
         });

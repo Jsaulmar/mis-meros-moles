@@ -290,7 +290,7 @@
           if (!res.ok) throw new Error("bad");
           toast(t("spOk"));
           ["spName", "spBusiness", "spPhone", "spMsg"].forEach(function (id) { document.getElementById(id).value = ""; });
-          document.getElementById("sponsorForm").hidden = true;
+          /* form stays visible */
         }).catch(function () { toast(t("fiestaErr")); }).finally(function () {
           btn.disabled = false;
           btn.textContent = original;
@@ -615,7 +615,7 @@
             <div class="sp-adhere-sub" data-i18n="spAdHereSub">¿Quieres ser sponsor de Mis Meros Moles? Toca aquí y contáctanos.</div>
           </button>
         </div>
-        <div class="sponsor-form" id="sponsorForm" hidden>
+        <div class="sponsor-form" id="sponsorForm">
           <h3 data-i18n="spFormH">🤝 ¿Quieres ser sponsor?</h3>
           <p data-i18n="spFormP">Déjanos tus datos y te contactamos. Tu negocio aparecería aquí, junto a nuestros sponsors.</p>
           <div class="form-grid">

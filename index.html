@@ -279,6 +279,12 @@
     .dish-card h3{ font-size:1.5rem; margin:0 36px 10px 0; color:var(--chile); }
     .dish-card p{ margin:0; font-size:1.05rem; }
     .dish-close{ position:absolute; top:10px; right:12px; min-height:2.4rem; width:2.4rem; border:none; border-radius:50%; background:var(--surface2); color:var(--ink); font-size:1.35rem; line-height:1; cursor:pointer; }
+
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 4px;position:sticky;top:0;background:var(--bg,#fff8ec);z-index:5}
+    .tabs a{flex:1 0 auto;text-align:center;padding:12px 16px;border-radius:999px;border:2px solid #b3541e;color:#b3541e;font-weight:800;text-decoration:none;background:#fff}
+    .tabs a:hover{background:#b3541e;color:#fff}
+    .banq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .banq-card{background:var(--surface2,#fff);border-radius:16px;padding:16px}
   </style>
   </head>
   <body>
@@ -321,6 +327,13 @@
     </header>
 
     <main class="wrap">
+      <nav class="tabs" aria-label="Secciones">
+        <a href="#menu">Menú y pedir</a>
+        <a href="#banquetes">🎉 Banquetes</a>
+        <a href="#pastas">Pastas de mole</a>
+        <a href="#fiestas">Fiestas</a>
+      </nav>
+
       <div class="paid-banner" id="paidBanner" hidden>
         <strong data-i18n="paidTitle">¡Pago recibido! 🎉</strong>
         <span data-i18n="paidText">Tu pedido ya le llegó a Yoyis y lo está preparando. Solo pasa a recogerlo en Hutto, TX — si necesita algo más, te contacta a tu teléfono.</span>
@@ -505,6 +518,20 @@
             <p data-i18n="tile2P">¿Graduación, boda o reunión familiar? Llena el <a href="#fiestas">formulario cortito</a> y Yoyis te cotiza tus tamales por mayoreo con anticipación.</p>
           </div>
         </div>
+      </section>
+
+      <!-- Banquetes -->
+      <section id="banquetes" aria-label="Banquetes y catering de Gloria">
+        <div class="sec-head"><h2>🎉 Banquetes <span class="b">/ Catering</span></h2>
+        <p>Gloria cocina para tu evento — cocina cubana y mexicana, receta de familia, picante al gusto. <em>Gloria cooks for your event — Cuban and Mexican, family recipes, spice to taste.</em></p></div>
+        <div class="banq-grid">
+          <div class="banq-card"><h3>🇨🇺 Cubano</h3><ul>
+            <li>Pernil de puerco</li><li>Yuca frita</li><li>Mojo de ajo</li><li>Plátano maduro</li></ul></div>
+          <div class="banq-card"><h3>🇲🇽 Mexicano</h3><ul>
+            <li>Mole rojo estilo Guanajuato</li><li>Mole pipián</li><li>Arroz rojo</li><li>Arroz blanco</li><li>Tamales para tu fiesta</li></ul></div>
+        </div>
+        <p>¿Otro antojo? Pregúntanos. <em>Something else in mind? Ask us.</em></p>
+        <p><a class="btn btn-menu" href="#fiestas">Pedir cotización de banquete · Get a catering quote</a></p>
       </section>
 
       <!-- Fiestas -->

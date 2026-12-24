@@ -282,7 +282,9 @@
 
     .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 4px;position:sticky;top:0;background:var(--bg,#fff8ec);z-index:5}
     .tabs a{flex:1 0 auto;text-align:center;padding:12px 16px;border-radius:999px;border:2px solid #b3541e;color:#b3541e;font-weight:800;text-decoration:none;background:#fff}
-    .tabs a:hover{background:#b3541e;color:#fff}
+    .tabs a:hover,.tabs a.on{background:#b3541e;color:#fff}
+    main section{display:none}
+    main section.page-on{display:block}
     .banq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
     .banq-card{background:var(--surface2,#fff);border-radius:16px;padding:16px}
   </style>
@@ -328,10 +330,11 @@
 
     <main class="wrap">
       <nav class="tabs" aria-label="Secciones">
-        <a href="#menu">Menú y pedir</a>
-        <a href="#banquetes">🎉 Banquetes</a>
-        <a href="#pastas">Pastas de mole</a>
-        <a href="#fiestas">Fiestas</a>
+        <a href="#inicio" data-page="inicio">Inicio</a>
+        <a href="#menu" data-page="menu">Menú y pedir</a>
+        <a href="#banquetes" data-page="banquetes">🎉 Banquetes</a>
+        <a href="#pastas" data-page="pastas">Pastas de mole</a>
+        <a href="#nosotros" data-page="nosotros">Nosotros</a>
       </nav>
 
       <div class="paid-banner" id="paidBanner" hidden>
@@ -1438,6 +1441,23 @@
           history.replaceState(null, "", location.pathname);
         }
       } catch (e) {}
-    </script>
+    
+    /* ---------- Multipágina: cada pestaña es una hoja ---------- */
+    (function(){
+      var pages={inicio:["galeria","entrega"],menu:["menu","pedido","pagar"],banquetes:["banquetes","fiestas"],pastas:["pastas"],nosotros:["sponsors"]};
+      var alias={fiestas:"banquetes",pedido:"menu",pagar:"menu",galeria:"inicio",entrega:"inicio",sponsors:"nosotros"};
+      function show(name){
+        if(alias[name])name=alias[name];
+        if(!pages[name])name="inicio";
+        document.querySelectorAll("main section").forEach(function(sec){sec.classList.remove("page-on")});
+        pages[name].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add("page-on")});
+        document.querySelectorAll(".tabs a").forEach(function(a){a.classList.toggle("on",a.dataset.page===name)});
+        window.scrollTo(0,0);
+      }
+      function fromHash(){show((location.hash||"#inicio").slice(1))}
+      window.addEventListener("hashchange",fromHash);
+      fromHash();
+    })();
+</script>
   </body>
 </html>
